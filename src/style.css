@@ -1,0 +1,1145 @@
+:root {
+  --cream: #fdfbf7;
+  --soft-pink: #ffd1dc;
+  --pastel-yellow: #ffeb99;
+  --sky-blue: #a0d8ef;
+  --teal: #008080;
+  --charcoal: #2b2b2b;
+  --dark-bg: #1a1a1a;
+  
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-heading: 'Fredoka', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-accent: 'Baloo 2', sans-serif;
+
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --border-radius-lg: 32px;
+  --border-radius-md: 16px;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background-color: #111; /* Dark background for presentation mode */
+  overflow: hidden; /* Prevent scrolling in presentation mode */
+  width: 100vw;
+  height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.deck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Base Slide Styles */
+.slide {
+  width: 1920px;
+  height: 1080px;
+  background-color: var(--cream);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+  border-radius: 8px; /* Slight rounding for web view */
+  transform-origin: top center;
+  /* Basic centering for slide contents */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-origin: center center;
+}
+
+/* Backgrounds */
+.bg-cream { background-color: var(--cream); }
+.bg-dark { background-color: var(--dark-bg); color: var(--cream); }
+
+.bg-grid {
+  background-color: var(--cream);
+  background-image: linear-gradient(var(--sky-blue) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sky-blue) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.bg-dotted {
+  background-color: var(--cream);
+  background-image: radial-gradient(var(--teal) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+.bg-grid-blue {
+  background-color: #f0f8fb;
+  background-image: linear-gradient(rgba(160, 216, 239, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 216, 239, 0.3) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Typography Utilities */
+.highlight-teal { color: var(--teal); }
+.highlight-pink { color: var(--soft-pink); text-shadow: 2px 2px 0px rgba(0,0,0,0.1); }
+.text-glow { color: var(--pastel-yellow); text-shadow: 0 0 20px rgba(255, 235, 153, 0.5); }
+
+/* Slide 1: Cover Page */
+.slide-1 .content-wrapper {
+  padding: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+.hero-text-container {
+  width: 50%;
+  position: relative;
+  z-index: 10;
+}
+.main-title {
+  font-family: var(--font-display);
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 0 0 30px 0;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+.presented-by {
+  font-family: var(--font-accent);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.image-collage {
+  width: 45%;
+  height: 80%;
+  position: relative;
+}
+.image-placeholder {
+  background-color: #ddd;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  box-shadow: var(--shadow-float);
+  border: 4px solid white;
+}
+.main-img {
+  width: 550px;
+  height: 750px;
+  background: linear-gradient(135deg, var(--soft-pink), #e0a0b0);
+  right: 50px;
+  top: 50px;
+  z-index: 2;
+  transform: rotate(2deg);
+}
+.placeholder-text {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: rgba(0,0,0,0.5);
+  font-size: 24px;
+}
+.tape-piece {
+  position: absolute;
+  width: 150px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 3;
+}
+.tape-1 { top: 30px; right: 200px; transform: rotate(-5deg); }
+.tape-2 { bottom: 50px; left: 100px; transform: rotate(8deg); }
+
+/* Floating Creator Pics */
+.creator-pic {
+  position: absolute;
+  background: white;
+  border-radius: 24px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: #888;
+  border: 6px solid white;
+  z-index: 5;
+}
+.creator-1 {
+  width: 200px; height: 200px;
+  top: 20px; right: -80px; left: auto; bottom: auto;
+  transform: rotate(12deg); background: #ffe6e6;
+}
+.creator-2 {
+  width: 200px; height: 200px;
+  top: 680px; right: -50px; left: auto; bottom: auto;
+  transform: rotate(10deg); background: #e6f7ff;
+}
+.creator-3 {
+  width: 200px; height: 200px;
+  top: -30px; right: 550px; left: auto; bottom: auto;
+  transform: rotate(-15deg); background: #f2ffe6;
+}
+.creator-4 {
+  width: 200px; height: 200px;
+  top: 680px; right: 550px; left: auto; bottom: auto;
+  transform: rotate(15deg); background: #fff0e6;
+}
+.creator-5 {
+  width: 200px; height: 200px;
+  top: -60px; right: 275px; left: auto; bottom: auto;
+  transform: rotate(5deg); background: #f0f8fb;
+}
+.creator-6 {
+  width: 200px; height: 200px;
+  top: 750px; right: 275px; left: auto; bottom: auto;
+  transform: rotate(-5deg); background: #ffeb99;
+}
+.creator-7 {
+  width: 200px; height: 200px;
+  top: 350px; right: -100px; left: auto; bottom: auto;
+  transform: rotate(-8deg); background: #ffd1dc;
+}
+.creator-8 {
+  width: 200px; height: 200px;
+  top: 320px; right: 520px; left: auto; bottom: auto;
+  transform: rotate(-12deg); background: #e6f7ff;
+}
+
+.blown-up-1 {
+  width: 220px; height: 220px;
+  top: 100px; left: 20%;
+  transform: translateX(-50%) rotate(-8deg); background: #ffe6e6;
+}
+.blown-up-2 {
+  width: 220px; height: 220px;
+  top: 80px; left: 50%;
+  transform: translateX(-50%) rotate(5deg); background: #e6f7ff;
+}
+.blown-up-3 {
+  width: 220px; height: 220px;
+  top: 100px; left: 80%;
+  transform: translateX(-50%) rotate(-5deg); background: #f2ffe6;
+}
+.blown-up-4 {
+  width: 220px; height: 220px;
+  bottom: 120px; left: 35%; top: auto;
+  transform: translateX(-50%) rotate(8deg); background: #fff0e6;
+}
+.blown-up-5 {
+  width: 220px; height: 220px;
+  bottom: 120px; left: 65%; top: auto;
+  transform: translateX(-50%) rotate(-6deg); background: #ffeb99;
+}
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+.shape-pink {
+  width: 300px;
+  height: 300px;
+  background-color: var(--soft-pink);
+  top: -50px;
+  left: -50px;
+  filter: blur(50px);
+  opacity: 0.5;
+}
+.shape-yellow {
+  width: 400px;
+  height: 400px;
+  background-color: var(--pastel-yellow);
+  bottom: -100px;
+  right: 400px;
+  filter: blur(60px);
+  opacity: 0.4;
+}
+
+/* Slide 2: Phone Addiction */
+.split-layout {
+  display: flex;
+  height: 100%;
+  padding: 80px 100px;
+  gap: 80px;
+}
+.left-col, .right-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sticker-badge {
+  display: inline-block;
+  background-color: var(--pastel-yellow);
+  color: var(--charcoal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  padding: 10px 30px;
+  border-radius: 50px;
+  transform: rotate(-3deg);
+  margin-bottom: 40px;
+  align-self: flex-start;
+  box-shadow: 3px 3px 0 var(--charcoal);
+  border: 2px solid var(--charcoal);
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 90px;
+  line-height: 1.1;
+  margin: 0 0 60px 0;
+}
+.fake-ui-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-float);
+  border: 2px solid #eee;
+}
+.ui-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 20px;
+}
+.ui-dots span {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ddd;
+  margin-right: 8px;
+}
+.ui-dots span:nth-child(1) { background: #ff5f56; }
+.ui-dots span:nth-child(2) { background: #ffbd2e; }
+.ui-dots span:nth-child(3) { background: #27c93f; }
+.ui-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 24px;
+}
+.ui-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 300px;
+  padding: 0 20px;
+}
+.chart-bar {
+  width: 60px;
+  height: 100%;
+  background: #f5f5f5;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.chart-bar .fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  border-radius: 30px;
+}
+.fill-teal { background: var(--teal); }
+.fill-pink { background: var(--soft-pink); }
+.fill-yellow { background: var(--pastel-yellow); }
+.ui-footer {
+  margin-top: 40px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+}
+.collage-zone {
+  position: relative;
+}
+.social-placeholder {
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-float);
+  padding: 20px;
+  position: absolute;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.post-header .avatar { width: 50px; height: 50px; border-radius: 50%; background: #eee; }
+.post-header .lines { margin-left: 15px; }
+.post-header .line { width: 120px; height: 10px; background: #eee; margin-bottom: 8px; border-radius: 5px; }
+.post-header .line.short { width: 80px; }
+.post-img {
+  background: #f8f8f8;
+  height: 200px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-weight: 600;
+  text-align: center;
+  padding: 20px;
+}
+.post-1 { width: 320px; top: -80px; left: 20px; transform: rotate(-4deg); z-index: 1; }
+.post-1 .post-img { height: 200px; background: none; }
+.post-2 { width: 350px; top: -20px; right: 40px; transform: rotate(6deg); z-index: 2; }
+.post-2 .post-img { height: 250px; background: none; }
+.post-3 { width: 300px; top: 220px; left: 50px; transform: rotate(-8deg); z-index: 3; }
+.post-3 .post-img { height: 220px; background: none; }
+.post-4 { width: 360px; top: 280px; right: 20px; transform: rotate(3deg); z-index: 4; }
+.post-4 .post-img { height: 260px; background: none; }
+
+/* Slide 3: Dramatic Reveal */
+.cinematic-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+  text-align: center;
+}
+.glow-orb {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,128,128,0.3) 0%, transparent 70%);
+  z-index: 0;
+}
+.dramatic-title {
+  font-family: var(--font-display);
+  font-size: 130px;
+  font-weight: 900;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -3px;
+}
+
+/* Quirky Slide 3 Additions */
+.dark-quirky {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+.tilt-subtle {
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+.sticker-money {
+  display: inline-block;
+  background-color: var(--pastel-yellow);
+  color: var(--charcoal);
+  padding: 5px 40px;
+  border-radius: 60px;
+  transform: rotate(-4deg);
+  border: 6px solid var(--charcoal);
+  box-shadow: 10px 10px 0px var(--teal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-right: 15px;
+}
+.tilt-right {
+  display: inline-block;
+  transform: rotate(6deg);
+  font-family: var(--font-accent);
+  color: var(--soft-pink);
+  font-size: 180px;
+  text-shadow: none;
+}
+.quirky-accent {
+  position: absolute;
+  color: var(--pastel-yellow);
+  font-size: 100px;
+  z-index: 2;
+  opacity: 0.9;
+}
+.accent-star-1 {
+  top: 150px;
+  left: 200px;
+  transform: rotate(15deg);
+}
+.accent-star-2 {
+  bottom: 200px;
+  right: 250px;
+  font-size: 140px;
+  color: var(--sky-blue);
+  transform: rotate(-20deg);
+}
+.quirky-arrow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: -120px;
+  bottom: 50px;
+  transform: scaleY(-1) rotate(-40deg);
+}
+
+/* Slide 4: What Counts As A Skill? */
+.slide-4-heading {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  z-index: 20;
+  text-align: center;
+  line-height: 1.2;
+}
+.center-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+.thinker-illustration {
+  position: relative;
+  width: 1000px;
+  height: 800px;
+}
+.person-placeholder {
+  width: 350px;
+  height: 500px;
+  background: transparent;
+  color: transparent;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}
+.floating-skill {
+  position: absolute;
+  background: white;
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  border: 2px solid var(--charcoal);
+  z-index: 5;
+}
+.skill-1 { top: 130px; left: 150px; transform: rotate(-5deg); background: var(--pastel-yellow); }
+.skill-2 { top: 120px; right: 120px; transform: rotate(4deg); background: var(--soft-pink); }
+.skill-3 { top: 300px; left: 50px; transform: rotate(-8deg); background: var(--sky-blue); }
+.skill-4 { top: 250px; right: 80px; transform: rotate(6deg); }
+.skill-5 { bottom: 200px; left: 100px; transform: rotate(3deg); }
+.skill-6 { bottom: 150px; right: 150px; transform: rotate(-4deg); background: var(--teal); color: white; }
+.skill-7 { bottom: -20px; left: 220px; transform: rotate(-5deg); }
+.skill-8 { bottom: -40px; right: 220px; transform: rotate(8deg); background: var(--pastel-yellow); }
+.doodle-arrow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  z-index: 15; /* Put arrows above the center shape so they look drawn on */
+}
+.arrow-1 { 
+  top: 350px; 
+  left: 250px; 
+  transform: rotate(-30deg);
+}
+.arrow-2 { 
+  top: 350px; 
+  right: 250px; 
+  transform: scaleX(-1) rotate(-20deg); 
+}
+
+/* Slide 4.5: Mortal Kombat Stickmen */
+.mk-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 80px 100px;
+  position: relative;
+}
+.health-bars {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 40px;
+}
+.health-bar {
+  width: 45%;
+  position: relative;
+}
+.name-tag {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 15px;
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+}
+.right-bar .name-tag {
+  text-align: right;
+}
+.bar-fill {
+  height: 40px;
+  width: 100%;
+  border: 8px solid var(--charcoal);
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.bar-yellow { background: var(--pastel-yellow); }
+.bar-pink { background: var(--soft-pink); }
+
+.fight-scene {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 300px;
+  margin-top: 50px;
+}
+.fighter {
+  width: 400px;
+  height: 600px;
+  position: relative;
+  z-index: 2;
+}
+.stickman {
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* so kick/punch can extend */
+  filter: drop-shadow(10px 10px 0px rgba(0,0,0,0.5));
+}
+.fighter-1 {
+  transform: translateX(-50px);
+}
+.fighter-2 {
+  transform: translateX(50px);
+}
+.mk-vs {
+  font-family: var(--font-accent);
+  font-size: 180px;
+  font-weight: 900;
+  color: var(--teal);
+  text-shadow: 12px 12px 0px var(--pastel-yellow), 0 0 80px rgba(0,128,128,0.6);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  z-index: 1;
+}
+
+/* Slide 5: Dr. Hakeem Timeline */
+.story-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 80px 100px;
+  height: 100%;
+}
+.part-1 {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+.large-image-card {
+  flex: 2;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.large-image-card .photo-left, .large-image-card .photo-right {
+  width: 45%;
+  height: 90%;
+  background-size: cover;
+  background-position: top center;
+  border: 8px solid white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-float);
+}
+.large-image-card .photo-left { transform: rotate(-4deg); }
+.large-image-card .photo-right { transform: rotate(3deg); }
+.transition-text {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--teal);
+}
+.timeline-section {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 40px;
+  flex: 1;
+}
+.timeline-track {
+  position: absolute;
+  top: 60px;
+  left: 5%;
+  right: 5%;
+  height: 8px;
+  background: var(--charcoal);
+  border-radius: 4px;
+  z-index: 0;
+}
+.timeline-event {
+  position: relative;
+  z-index: 1;
+  width: 28%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.event-dot {
+  width: 30px;
+  height: 30px;
+  background: var(--pastel-yellow);
+  border: 6px solid var(--charcoal);
+  border-radius: 50%;
+  margin-bottom: 30px;
+}
+.event-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+.event-card.alt-color {
+  background: var(--sky-blue);
+}
+.event-img {
+  height: 220px;
+  background: #f0f0f0;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.event-img.multiple-imgs {
+  background: transparent;
+}
+.sub-img {
+  position: absolute;
+  width: 46%;
+  height: 90%;
+  background-size: cover;
+  background-position: top center;
+  border: 4px solid white;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+.sub-img:first-child { left: 2%; z-index: 1; }
+.sub-img:last-child { right: 2%; z-index: 2; }
+.event-text {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Slide 6: Marketing Yourself */
+.rad-header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+.slide-number-badge {
+  background: var(--soft-pink);
+  color: var(--charcoal);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 800;
+  padding: 8px 24px;
+  border-radius: 40px;
+  border: 4px solid var(--charcoal);
+  box-shadow: 4px 4px 0px var(--charcoal);
+  margin-bottom: 20px;
+  transform: rotate(-3deg);
+}
+.rad-slide-heading {
+  font-family: var(--font-display);
+  font-size: 100px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.slide-6 { padding: 40px 100px; }
+.slide-heading {
+  font-family: var(--font-display);
+  font-size: 80px;
+  margin: 0 0 60px 0;
+  text-align: center;
+}
+.comparison-layout {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 40px;
+  height: 700px;
+}
+.linkedin-mockup {
+  flex: 1;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid #eee;
+}
+.mockup-header {
+  background: #ff5f56;
+  color: white;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  padding: 20px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+.mockup-header.good {
+  background: #27c93f;
+}
+.mockup-body {
+  padding: 40px;
+  flex: 1;
+}
+.profile-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.avatar-small {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #eee;
+  margin-right: 30px;
+}
+.name { font-family: var(--font-heading); font-size: 32px; font-weight: 600; margin-bottom: 8px; }
+.headline { font-size: 20px; color: #666; line-height: 1.4; }
+.experience-block {
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+}
+.exp-title { font-weight: 700; font-size: 24px; margin-bottom: 15px; }
+.exp-desc { font-size: 22px; color: #444; font-style: italic; }
+.highlight-good { color: var(--teal); font-weight: 600; font-style: normal; }
+.analytics-viz {
+  display: flex;
+  align-items: center;
+  background: #e6f7ff;
+  padding: 20px 30px;
+  border-radius: 16px;
+  margin-top: 30px;
+}
+.metric { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #0066cc; margin-right: 20px; }
+.mini-chart { flex: 1; height: 40px; background: repeating-linear-gradient(90deg, #b3e0ff, #b3e0ff 10px, transparent 10px, transparent 20px); border-radius: 4px; }
+
+.mockup-divider {
+  border: 0;
+  height: 2px;
+  background: #e0e0e0;
+  margin: 15px 20px;
+}
+.mockup-body.bad-examples, .mockup-body.good-examples {
+  padding: 0;
+  background: #f0f2f5;
+  text-align: left;
+  overflow-y: auto;
+}
+.real-cv.bad-version, .real-linkedin.bad-version {
+  opacity: 0.7;
+}
+
+/* Real CV Mockup Styles */
+.real-cv {
+  padding: 25px;
+  background: white;
+  margin: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  color: black;
+  line-height: 1.4;
+}
+.cv-header-row, .cv-role-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.cv-company, .cv-role {
+  font-weight: 700;
+  font-size: 16px;
+}
+.cv-bullets {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+.cv-bullets li {
+  margin-bottom: 6px;
+}
+
+/* Real LinkedIn Mockup Styles */
+.real-linkedin {
+  background: white;
+  margin: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.li-profile-header {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.li-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #a36141;
+  margin-right: 15px;
+  background-image: url('/abraham.png');
+  background-size: cover;
+  background-position: center;
+}
+.li-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.9);
+  margin-bottom: 2px;
+}
+.li-headline {
+  font-size: 14px;
+  color: rgba(0,0,0,0.6);
+}
+.li-experience {
+  display: flex;
+  padding: 20px;
+}
+.li-company-logo {
+  width: 56px;
+  height: 56px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+.li-exp-details {
+  flex: 1;
+}
+.li-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.9);
+  margin-bottom: 2px;
+}
+.li-company, .li-meta {
+  font-size: 14px;
+  color: rgba(0,0,0,0.9);
+  margin-bottom: 2px;
+}
+.li-meta {
+  color: rgba(0,0,0,0.6);
+}
+.li-description {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(0,0,0,0.9);
+}
+.li-description p {
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+.li-skills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(0,0,0,0.9);
+  margin-top: 5px;
+}
+.cv-placeholder, .portfolio-placeholder {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 250px;
+  background: rgba(0,0,0,0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #aaa;
+  border-top: 1px dashed #ccc;
+  font-size: 20px;
+}
+.transformation-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  color: var(--teal);
+  font-weight: 900;
+}
+
+/* Slide 6.5: Dramatic Question */
+.slide-question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px;
+}
+.question-wrapper {
+  max-width: 1400px;
+}
+.dramatic-question {
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+/* Split Slides (Sentences + Stickman) */
+.slide-split {
+  padding: 0 100px;
+}
+.split-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 80px;
+}
+.split-layout.reverse {
+  flex-direction: row-reverse;
+}
+.split-text {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0;
+}
+.dark-text {
+  color: var(--charcoal);
+}
+.split-image-container {
+  flex: 1;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stickman-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 20px;
+  box-shadow: 15px 15px 0px rgba(0,0,0,0.3);
+  border: 8px solid white;
+  transform: rotate(-2deg);
+}
+.reverse .stickman-img {
+  transform: rotate(3deg);
+}
+
+/* Final Slide: Money Signs */
+.slide-finale .cinematic-wrapper {
+  flex-direction: column;
+}
+.large-orb {
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(circle, rgba(255,235,59,0.15) 0%, transparent 60%);
+}
+.finale-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.finale-heading {
+  font-family: var(--font-display);
+  font-size: 130px;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 10;
+}
+.money-sign {
+  position: absolute;
+  font-family: var(--font-accent);
+  color: var(--pastel-yellow);
+  font-weight: 900;
+  opacity: 0.8;
+  filter: drop-shadow(5px 5px 0px rgba(0,0,0,0.5));
+}
+.m1 { top: 20%; left: 15%; font-size: 150px; transform: rotate(-15deg); }
+.m2 { bottom: 15%; right: 10%; font-size: 120px; transform: rotate(20deg); color: var(--teal); }
+.m3 { top: 10%; right: 20%; font-size: 80px; transform: rotate(10deg); color: var(--soft-pink); }
+.m4 { bottom: 25%; left: 20%; font-size: 200px; transform: rotate(-5deg); }
+.m5 { top: 40%; left: 5%; font-size: 100px; transform: rotate(-25deg); color: var(--sky-blue); }
+
+/* Print Styles for PDF Export */
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  body {
+    background-color: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .deck {
+    gap: 0;
+    padding: 0;
+  }
+  .slide {
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+    transform: none !important;
+    margin: 0;
+  }
+}
