@@ -787,6 +787,159 @@ body, html {
   margin: 0 0 60px 0;
   text-align: center;
 }
+
+/* Slide 6.1: The Blueprint */
+.blueprint-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 20px 100px;
+  position: relative;
+  height: 600px;
+}
+.blueprint-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: 40%;
+  height: 200px;
+  box-shadow: var(--shadow-float);
+  border: 4px solid var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+.blueprint-card h3 {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  margin: 0 0 10px 0;
+}
+.blueprint-card p {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: #555;
+  margin: 0;
+}
+.c-edu { background: var(--pastel-yellow); transform: rotate(-3deg); }
+.c-exp { background: var(--soft-pink); transform: rotate(2deg); }
+.c-lead { background: var(--sky-blue); transform: rotate(4deg); }
+.c-skills { background: #e6f7ff; transform: rotate(-2deg); }
+.blueprint-arrow-1 { top: 250px; left: 50%; transform: translate(-50%, -50%) rotate(90deg) scale(1.5); z-index: 1; }
+
+/* Slide 6.1.1: The Golden Formula */
+.slide-formula .rad-slide-heading { color: white; }
+.slide-formula .rad-slide-heading .highlight-teal { color: var(--pastel-yellow); }
+.slide-formula { padding: 30px 100px; }
+
+.formula-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 600px;
+  position: relative;
+  padding: 0 100px;
+}
+.formula-equation {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 80px;
+}
+.formula-part {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  padding: 20px 40px;
+  border-radius: 20px;
+  border: 4px solid white;
+  color: var(--charcoal);
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+  transform: rotate(-2deg);
+}
+.part-verb { background: var(--pastel-yellow); }
+.part-task { background: var(--sky-blue); transform: rotate(1deg); }
+.part-result { background: var(--soft-pink); transform: rotate(-1deg); }
+.formula-plus {
+  font-family: var(--font-accent);
+  font-size: 80px;
+  color: white;
+  font-weight: 900;
+}
+.formula-example {
+  background: white;
+  padding: 40px 60px;
+  border-radius: 30px;
+  font-family: var(--font-body);
+  font-size: 36px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-float);
+  border: 4px solid var(--charcoal);
+  text-align: center;
+  max-width: 1200px;
+}
+.ex-verb { background-color: var(--pastel-yellow); padding: 5px 10px; border-radius: 8px; font-weight: 700; }
+.ex-task { background-color: var(--sky-blue); padding: 5px 10px; border-radius: 8px; }
+.ex-result { background-color: var(--soft-pink); padding: 5px 10px; border-radius: 8px; font-weight: 700; }
+.formula-arrow { position: absolute; bottom: 150px; right: 200px; width: 150px; height: 150px; }
+
+/* Slide 6.1.2: The No-Nos */
+.slide-nonos { padding: 0 100px; }
+
+.nono-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.nono-list li {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  box-shadow: var(--shadow-float);
+  border: 2px solid #ffebeb;
+  transform: rotate(-1deg);
+}
+.nono-list li:nth-child(even) { transform: rotate(1deg); }
+.nono-icon { font-size: 40px; }
+.nono-text h3 { font-family: var(--font-heading); font-size: 32px; margin: 0 0 10px 0; color: #ff5f56; }
+.nono-text p { font-size: 22px; margin: 0; color: #555; }
+
+/* Slide 6.1.3: Going Global */
+.slide-global { padding: 30px 100px; }
+
+.global-layout {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 100px;
+}
+.global-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  flex: 1;
+  text-align: center;
+  box-shadow: var(--shadow-float);
+  border: 4px solid var(--charcoal);
+  transition: transform 0.3s ease;
+}
+.global-card:nth-child(1) { transform: rotate(-2deg); background: #e6f7ff; }
+.global-card:nth-child(2) { transform: rotate(1deg); background: #fff0e6; }
+.global-card:nth-child(3) { transform: rotate(-1deg); background: #f2ffe6; }
+.global-icon { font-size: 80px; margin-bottom: 20px; }
+.global-card h3 { font-family: var(--font-heading); font-size: 32px; margin: 0 0 15px 0; }
+.global-card p { font-size: 20px; color: #444; line-height: 1.5; margin: 0; }
+
 .comparison-layout {
   display: flex;
   align-items: stretch;
@@ -1125,21 +1278,33 @@ body, html {
     size: 1920px 1080px;
     margin: 0;
   }
-  body {
-    background-color: white;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  body, html {
+    background-color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: auto !important;
   }
   .deck {
+    display: block !important;
     gap: 0;
     padding: 0;
+    width: auto !important;
+    height: auto !important;
   }
   .slide {
-    box-shadow: none;
-    border-radius: 0;
-    page-break-after: always;
-    page-break-inside: avoid;
+    display: flex !important;
+    position: relative !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
     transform: none !important;
-    margin: 0;
+    margin: 0 !important;
   }
 }
